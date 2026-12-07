@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Builders Daily Digest - 2026.12.06</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --bg: #f8f9fc;
+    --card: #ffffff;
+    --text: #1e1e2e;
+    --text2: #555;
+    --text3: #999;
+    --accent: #6366f1;
+    --accent2: #8b5cf6;
+    --border: rgba(99,102,241,0.08);
+    --glow: rgba(99,102,241,0.12);
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', 'PingFang SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    position: relative;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+    border-radius: 20px;
+    padding: 44px 40px 36px;
+    color: #fff;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 30%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(168,85,247,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-inner { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+  .header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+  .header .sub { font-size: 14px; opacity: 0.8; margin-top: 6px; font-weight: 400; }
+  .header .stats-bar {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .stat-pill {
+    padding: 5px 14px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ===== INFOGRAPHIC ===== */
+  .infographic {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 32px 24px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .infographic h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  /* Left: topic radar */
+  .topic-radar { display: flex; flex-direction: column; gap: 10px; }
+  .topic-bar-item { display: flex; align-items: center; gap: 8px; }
+  .topic-bar-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text2);
+    width: 72px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .topic-bar-track {
+    flex: 1;
+    height: 18px;
+    background: #f3f4f6;
+    border-radius: 9px;
+    overflow: hidden;
+    position: relative;
+  }
+  .topic-bar-fill {
+    height: 100%;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    transition: width 0.6s ease;
+  }
+  /* Center: connection map */
+  .connection-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .connection-map svg { width: 100%; max-width: 420px; }
+  .map-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 10px;
+    color: var(--text3);
+  }
+  .map-legend span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  /* Right: key numbers */
+  .key-numbers { display: flex; flex-direction: column; gap: 14px; }
+  .kn-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #fafbfd;
+    border-radius: 12px;
+    border: 1px solid #f0f0f5;
+  }
+  .kn-num {
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .kn-label { font-size: 12px; color: var(--text2); line-height: 1.4; }
+
+  @media (max-width: 900px) {
+    .info-row { grid-template-columns: 1fr; }
+  }
+
+  /* ===== INSIGHTS TOP GRID ===== */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .insight-col { display: flex; flex-direction: column; gap: 14px; }
+
+  .insight-col-header {
+    padding: 14px 18px;
+    border-radius: 14px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .insight-col-header .col-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .col-product { background: linear-gradient(135deg, #f97316, #ef4444); }
+  .col-tech { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+  .col-user { background: linear-gradient(135deg, #059669, #10b981); }
+
+  .insight-card {
+    position: relative;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s ease;
+    overflow: hidden;
+  }
+  .insight-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .col-product ~ .insight-card::before,
+  .col-product + .insight-card::before { background: linear-gradient(90deg, #f97316, #ef4444); }
+  .insight-col:nth-child(1) .insight-card::before { background: linear-gradient(90deg, #f97316, #ef4444); }
+  .insight-col:nth-child(2) .insight-card::before { background: linear-gradient(90deg, #4f46e5, #7c3aed); }
+  .insight-col:nth-child(3) .insight-card::before { background: linear-gradient(90deg, #059669, #10b981); }
+  .insight-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px var(--glow);
+  }
+  .insight-card:hover::before { opacity: 1; }
+
+  .insight-card .title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .insight-card .desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 14px;
+  }
+  .insight-card .sources { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .chip:hover { transform: translateY(-1px); text-decoration: none; }
+  .chip-purple { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+  .chip-green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .chip-orange { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 12px 0 28px;
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ddd, transparent);
+  }
+
+  /* ===== PODCAST BANNER ===== */
+  .podcast-banner {
+    background: var(--card);
+    border: 1px solid #f9a8d4;
+    border-radius: var(--radius);
+    padding: 0;
+    margin-bottom: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+  }
+  .podcast-left {
+    background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .podcast-left .podcast-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: #be185d;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    align-self: flex-start;
+    margin-bottom: 14px;
+  }
+  .podcast-left h3 { font-size: 17px; color: #9d174d; margin-bottom: 8px; font-weight: 700; }
+  .podcast-guest-tags {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px;
+  }
+  .podcast-guest-tags .g-tag {
+    padding: 2px 8px;
+    background: rgba(190,24,93,0.1);
+    color: #9d174d;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .podcast-left .tagline { font-size: 13px; color: #777; line-height: 1.6; }
+  .podcast-right {
+    padding: 24px 28px;
+  }
+  .podcast-right ul { list-style: none; padding: 0; }
+  .podcast-right li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+  }
+  .podcast-right li:last-child { border-bottom: none; }
+  .podcast-right li .li-icon {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .podcast-right li strong { color: #9d174d; font-weight: 600; }
+
+  /* ===== DETAIL GRID ===== */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .detail-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+  .detail-card:hover {
+    box-shadow: 0 8px 28px var(--glow);
+    transform: translateY(-2px);
+  }
+  .detail-card .cat-label {
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  /* Author */
+  .author-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .real-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f3f4f6;
+    flex-shrink: 0;
+    background: #e5e7eb;
+  }
+  .author-meta { flex: 1; min-width: 0; }
+  .author-meta .name { font-weight: 700; font-size: 14px; color: var(--text); }
+  .author-meta .id-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .id-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .id-role { background: #ede9fe; color: #6d28d9; }
+  .id-company { background: #dbeafe; color: #1d4ed8; }
+  .id-product { background: #fef3c7; color: #92400e; }
+
+  .detail-card .content {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 14px;
+  }
+
+  /* Engagement bar */
+  .engagement {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+  }
+  .engagement .link-btn {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: #ede9fe;
+    transition: all 0.2s;
+  }
+  .engagement .link-btn:hover { background: #ddd6fe; text-decoration: none; }
+  .heat-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text3);
+  }
+  .heat-track {
+    width: 48px; height: 4px;
+    background: #f3f4f6;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .heat-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+  }
+
+  /* ===== CATEGORY GROUP ===== */
+  .cat-group { margin-bottom: 28px; }
+  .cat-group-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+  .cat-group-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .cat-group-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .cat-group-header .cat-count {
+    font-size: 12px;
+    color: var(--text3);
+    margin-left: auto;
+  }
+
+  /* Keyword tag on detail card */
+  .kw-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .kw {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .kw-hot { background: #fef2f2; color: #dc2626; }
+  .kw-new { background: #eff6ff; color: #2563eb; }
+  .kw-trend { background: #f0fdf4; color: #16a34a; }
+  .kw-insight { background: #fefce8; color: #a16207; }
+  .kw-warn { background: #fff7ed; color: #ea580c; }
+
+  /* ===== TOP NAV ===== */
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+  }
+  .nav-btn {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .nav-btn:hover { background: #f3f4f6; }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+  }
+  .nav-badge {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.25);
+    font-weight: 700;
+  }
+  .nav-btn:not(.active) .nav-badge {
+    background: #ede9fe;
+    color: #6d28d9;
+  }
+
+  /* Tab panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ===== BOOKMARK BTN ===== */
+  .bm-btn {
+    width: 30px; height: 30px;
+    border: none;
+    background: #f3f4f6;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .bm-btn:hover { background: #fef3c7; }
+  .bm-btn.bookmarked { background: #fef3c7; }
+
+  /* ===== HISTORY PANEL ===== */
+  .history-list { display: flex; flex-direction: column; gap: 10px; }
+  .history-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .history-item:hover {
+    box-shadow: 0 4px 16px var(--glow);
+    transform: translateY(-1px);
+  }
+  .history-item.current {
+    border-color: #6366f1;
+    background: linear-gradient(135deg, rgba(99,102,241,0.04), rgba(139,92,246,0.04));
+  }
+  .history-date {
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    min-width: 48px;
+    text-align: center;
+  }
+  .history-info { flex: 1; }
+  .history-info .hi-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .history-info .hi-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .history-tag {
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .ht-current { background: #ede9fe; color: #6d28d9; }
+  .ht-past { background: #f3f4f6; color: #999; }
+  .history-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text3);
+    font-size: 14px;
+  }
+
+  /* ===== FAVORITES PANEL ===== */
+  .fav-filters {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .fav-filter-btn {
+    padding: 6px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    background: var(--card);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .fav-filter-btn:hover { border-color: #a5b4fc; }
+  .fav-filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .fav-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    transition: all 0.2s;
+  }
+  .fav-card:hover { box-shadow: 0 4px 16px var(--glow); }
+  .fav-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+  .fav-status-select {
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    background: var(--card);
+    color: var(--text2);
+  }
+  .fav-remove-btn {
+    border: none;
+    background: #fef2f2;
+    color: #dc2626;
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .fav-remove-btn:hover { background: #fecaca; }
+  .fav-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text3);
+    font-size: 14px;
+  }
+  .fav-date-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+  .status-deep { background: #ede9fe; color: #6d28d9; border-color: #ddd6fe; }
+  .status-unread { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+  .status-think { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 24px 0 8px;
+    font-size: 12px;
+    color: var(--text3);
+  }
+  .footer a { font-weight: 500; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .insights-grid { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .podcast-banner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .page { padding: 16px 12px; }
+    .header { padding: 28px 20px 24px; border-radius: 14px; }
+    .header h1 { font-size: 22px; }
+    .top-nav { top: 4px; }
+  }
+
+
+  /* ===== LEFT SIDEBAR ===== */
+  .app-layout { display: flex; min-height: 100vh; }
+  .left-sidebar {
+    width: 220px; position: fixed; top: 0; left: 0; height: 100vh;
+    background: #1a1a2e; color: #e2e8f0; overflow-y: auto; z-index: 100;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .left-sidebar::-webkit-scrollbar { width: 4px; }
+  .left-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+  .sidebar-logo {
+    padding: 24px 20px 16px; font-family: 'Noto Serif SC', serif;
+    font-size: 15px; font-weight: 900; color: #fff;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .sidebar-back {
+    display: flex; align-items: center; gap: 6px; padding: 12px 20px;
+    font-size: 13px; color: #94a3b8; cursor: pointer; transition: all 0.2s;
+    border: none; background: none; width: 100%; text-align: left; font-family: inherit;
+  }
+  .sidebar-back:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .sidebar-section {
+    padding: 16px 16px 8px; font-size: 11px; font-weight: 700;
+    color: #64748b; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .date-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 20px;
+    cursor: pointer; transition: all 0.2s; border: none; background: none;
+    width: 100%; text-align: left; font-family: inherit; color: #cbd5e1; font-size: 13px;
+  }
+  .date-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+  .date-item.active { background: rgba(99,102,241,0.2); color: #a5b4fc; border-left: 3px solid #6366f1; }
+  .date-item .date-label { flex: 1; }
+  .date-tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+  .date-tag-today { background: rgba(99,102,241,0.3); color: #a5b4fc; }
+  .date-tag-past { background: rgba(255,255,255,0.08); color: #94a3b8; }
+  .sidebar-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 12px 16px; }
+  .fav-nav-btn {
+    display: flex; align-items: center; gap: 10px; padding: 10px 20px;
+    cursor: pointer; transition: all 0.2s; border: none; background: none;
+    width: 100%; text-align: left; font-family: inherit; color: #fbbf24; font-size: 13px; font-weight: 600;
+  }
+  .fav-nav-btn:hover { background: rgba(255,255,255,0.06); }
+  .fav-nav-btn.active { background: rgba(251,191,36,0.15); border-left: 3px solid #fbbf24; }
+  .fav-badge {
+    font-size: 10px; background: rgba(251,191,36,0.25); color: #fbbf24;
+    padding: 1px 6px; border-radius: 8px; font-weight: 800; margin-left: auto;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main-content { margin-left: 220px; flex: 1; min-height: 100vh; }
+  .main-content .page { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+  /* History view */
+  .history-main-view { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+  .history-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .history-header h2 { font-family: 'Noto Serif SC', serif; font-size: 22px; font-weight: 900; }
+  .history-date-badge {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff;
+    padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 600;
+  }
+  .history-insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .history-insight-card {
+    background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); padding: 16px;
+  }
+  .history-insight-card .hi-cat { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+  .history-insight-card .hi-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .history-insight-card .hi-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .history-detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+
+  /* Favorites view */
+  .fav-main-view { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+  .fav-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .fav-header h2 { font-family: 'Noto Serif SC', serif; font-size: 22px; font-weight: 900; }
+  .fav-filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .fav-filter-btn {
+    padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border);
+    background: var(--card); cursor: pointer; font-family: inherit;
+    font-size: 12px; font-weight: 600; color: var(--text2); transition: all 0.2s;
+  }
+  .fav-filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .fav-filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .fav-card {
+    background: var(--card); border-radius: var(--radius); border: 1px solid var(--border);
+    padding: 16px; transition: all 0.2s;
+  }
+  .fav-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .fav-top-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .fav-date-label { font-size: 11px; color: var(--text3); flex: 1; }
+  .fav-status-select {
+    font-size: 10px; padding: 2px 6px; border-radius: 6px;
+    border: 1px solid var(--border); font-family: inherit; cursor: pointer;
+  }
+  .fav-remove-btn {
+    width: 24px; height: 24px; border: none; background: #fee2e2; color: #ef4444;
+    border-radius: 6px; cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fav-remove-btn:hover { background: #fecaca; }
+  .fav-empty-msg { text-align: center; padding: 60px 20px; color: var(--text3); font-size: 14px; }
+
+  /* Language toggle button */
+  .lang-btn {
+    padding: 4px 14px; border-radius: 20px; border: 1.5px solid rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.15); color: #fff; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.3); }
+
+  /* Podcast bookmark button */
+  .podcast-bm-btn {
+    border: 1.5px solid #f9a8d4; background: rgba(157,23,77,0.08); color: #9d174d;
+    border-radius: 6px; padding: 5px 12px; cursor: pointer; font-size: 13px;
+    font-weight: 600; transition: all 0.2s;
+  }
+  .podcast-bm-btn:hover { background: rgba(157,23,77,0.15); border-color: #f472b6; }
+  .podcast-bm-btn.bookmarked { background: rgba(157,23,77,0.2); color: #be185d; border-color: #ec4899; }
+
+  /* Bookmark buttons */
+  .insight-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .insight-bm-btn, .bm-btn {
+    width: 26px; height: 26px; border: none; background: #f3f4f6; border-radius: 6px;
+    cursor: pointer; font-size: 13px; display: flex; align-items: center;
+    justify-content: center; transition: all 0.2s; flex-shrink: 0;
+  }
+  .insight-bm-btn:hover, .bm-btn:hover { background: #fef3c7; }
+  .insight-bm-btn.bookmarked, .bm-btn.bookmarked { background: #fef3c7; }
+
+  /* Mobile */
+  .mobile-menu-btn {
+    display: none; position: fixed; top: 12px; left: 12px; z-index: 200;
+    width: 40px; height: 40px; border: none; background: #1a1a2e; color: #fff;
+    border-radius: 10px; font-size: 18px; cursor: pointer;
+    align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .mobile-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4); z-index: 999;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .mobile-overlay.open { opacity: 1; pointer-events: auto; }
+  @media (max-width: 768px) {
+    .left-sidebar { transform: translateX(-100%); transition: transform 0.3s ease; z-index: 1000; }
+    .left-sidebar.mobile-open { transform: translateX(0); }
+    .main-content { margin-left: 0; }
+    .mobile-menu-btn { display: flex; }
+    .history-insights-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()">&#9776;</button>
+<div class="mobile-overlay" id="mobile-overlay" onclick="toggleMobileMenu()"></div>
+
+<div class="app-layout">
+  <div class="left-sidebar" id="left-sidebar">
+    <div class="sidebar-logo">&#128218; 日期目录</div>
+    <button class="sidebar-back" id="back-home" onclick="showToday()">&#8592; 返回首页</button>
+    <div class="sidebar-section">历史记录</div>
+    <div id="date-list"></div>
+    <div class="sidebar-divider"></div>
+    <button class="fav-nav-btn" id="fav-nav-btn" onclick="showFavorites()">
+      &#11088; 收藏 <span class="fav-badge" id="badge-fav">0</span>
+    </button>
+  </div>
+
+  <div class="main-content">
+    <div id="today-view">
+      <div class="page">
+        <div class="header">
+          <div class="header-inner">
+            <div>
+              <h1>AI Builders Daily Digest</h1>
+              <div class="sub">AI 产品经理每日必读 | 追踪真正在构建产品的人</div>
+            </div>
+            <div class="stats-bar">
+              <span class="stat-pill">2026.12.06</span>
+              <span class="stat-pill">13 位构建者</span>
+              <span class="stat-pill">25 条动态</span>
+              <span class="stat-pill">1 期播客</span>
+              <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">EN</button>
+            </div>
+          </div>
+        </div>
+        <div class="insights-grid">
+<div class="insight-col">
+      <div class="insight-col-header col-product">
+        <div class="col-icon">P</div>产品应用启示
+      </div><div class="insight-card" data-bookmarkable="1">
+        <div class="title"><span class="lang-text" data-en="Really glad for all the transparency from AI companies to the public recently.
+
+..." data-zh="Really glad for all the transparency from AI companies to the public recently.
+
+...">Really glad for all the transparency from AI companies to the public recently.
+
+...</span></div>
+        <div class="desc"><span class="lang-text" data-en="Really glad for all the transparency from AI companies to the public recently.
+
+Can’t overstate how much some of these were closely held secrets." data-zh="Really glad for all the transparency from AI companies to the public recently.
+
+Can’t overstate how much some of these were closely held secrets.">Really glad for all the transparency from AI companies to the public recently.
+
+Can’t overstate how much some of these were closely held secrets.</span></div>
+        <div class="insight-bottom">
+          <div class="sources"><a class="chip chip-orange" href="https://x.com/trq212/status/2128935186499063961" target="_blank">Thariq &rarr;</a></div>
+        </div>
+      </div><div class="insight-card" data-bookmarkable="1">
+        <div class="title"><span class="lang-text" data-en="Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
+
+A n..." data-zh="Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
+
+A n...">Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
+
+A n...</span></div>
+        <div class="desc"><span class="lang-text" data-en="Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
+
+A new era of scale through agentmaxxing is now here https://t.co/r7JuPbuihd" data-zh="Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
+
+A new era of scale through agentmaxxing is now here https://t.co/r7JuPbuihd">Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
+
+A new era of scale through agentmaxxing is now here https://t.co/r7JuPbuihd</span></div>
+        <div class="insight-bottom">
+          <div class="sources"><a class="chip chip-orange" href="https://x.com/garrytan/status/2128996104624832709" target="_blank">Garry Tan &rarr;</a></div>
+        </div>
+      </div><div class="insight-card" data-bookmarkable="1">
+        <div class="title"><span class="lang-text" data-en="swyx and I talk about why so many cracked pretraining and RL leads used to be gu..." data-zh="swyx and I talk about why so many cracked pretraining and RL leads used to be gu...">swyx and I talk about why so many cracked pretraining and RL leads used to be gu...</span></div>
+        <div class="desc"><span class="lang-text" data-en="swyx and I talk about why so many cracked pretraining and RL leads used to be guild leaders and games as proxies for achievement https://t.co/2QiFMC0JsC" data-zh="swyx and I talk about why so many cracked pretraining and RL leads used to be guild leaders and games as proxies for achievement https://t.co/2QiFMC0JsC">swyx and I talk about why so many cracked pretraining and RL leads used to be guild leaders and games as proxies for achievement https://t.co/2QiFMC0JsC</span></div>
+        <div class="insight-bottom">
+          <div class="sources"><a class="chip chip-orange" href="https://x.com/trq212/status/2128900569637208571" target="_blank">Thariq &rarr;</a></div>
+        </div>
+      </div></div>
+<div class="insight-col">
+      <div class="insight-col-header col-tech">
+        <div class="col-icon">T</div>技术启示
+      </div><div class="insight-card" data-bookmarkable="1">
+        <div class="title"><span class="lang-text" data-en="While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi..." data-zh="While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi...">While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi...</span></div>
+        <div class="desc"><span class="lang-text" data-en="While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi (@Memewala) and Will (@BLVCKLIGHTai) to push Project Genie on real creative ideas and build a tool that works the way s" data-zh="While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi (@Memewala) and Will (@BLVCKLIGHTai) to push Project Genie on real creative ideas and build a tool that works the way s">While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi (@Memewala) and Will (@BLVCKLIGHTai) to push Project Genie on real creative ideas and build a tool that works the way s</span></div>
+        <div class="insight-bottom">
+          <div class="sources"><a class="chip chip-purple" href="https://x.com/GoogleLabs/status/2128937977393095009" target="_blank">Google Labs &rarr;</a></div>
+        </div>
+      </div><div class="insight-card" data-bookmarkable="1">
+        <div class="title"><span class="lang-text" data-en="https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR" data-zh="https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR">https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR</span></div>
+        <div class="desc"><span class="lang-text" data-en="https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR" data-zh="https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR">https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR</span></div>
+        <div class="insight-bottom">
+          <div class="sources"><a class="chip chip-purple" href="https://x.com/rauchg/status/2129077574764732546" target="_blank">Guillermo Rauch &rarr;</a></div>
+        </div>
+      </div><div class="insight-card" data-bookmarkable="1">
+        <div class="title"><span class="lang-text" data-en="Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday..." data-zh="Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday...">Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday...</span></div>
+        <div class="desc"><span class="lang-text" data-en="Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday knowledge work.
+
+1. They can't use my main browser or computer, so they struggle to work with any site I need to stay s" data-zh="Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday knowledge work.
+
+1. They can't use my main browser or computer, so they struggle to work with any site I need to stay s">Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday knowledge work.
+
+1. They can't use my main browser or computer, so they struggle to work with any site I need to stay s</span></div>
+        <div class="insight-bottom">
+          <div class="sources"><a class="chip chip-purple" href="https://x.com/petergyang/status/2128900038587998660" target="_blank">Peter Yang &rarr;</a></div>
+        </div>
+      </div></div>
+<div class="insight-col">
+      <div class="insight-col-header col-user">
+        <div class="col-icon">U</div>用户与市场启示
+      </div><div class="insight-card" data-bookmarkable="1">
+        <div class="title"><span class="lang-text" data-en="I’ve found the best sushi in San Francisco" data-zh="I’ve found the best sushi in San Francisco">I’ve found the best sushi in San Francisco</span></div>
+        <div class="desc"><span class="lang-text" data-en="I’ve found the best sushi in San Francisco" data-zh="I’ve found the best sushi in San Francisco">I’ve found the best sushi in San Francisco</span></div>
+        <div class="insight-bottom">
+          <div class="sources"><a class="chip chip-green" href="https://x.com/rauchg/status/2129048868176507177" target="_blank">Guillermo Rauch &rarr;</a></div>
+        </div>
+      </div><div class="insight-card" data-bookmarkable="1">
+        <div class="title"><span class="lang-text" data-en="if you're rewriting your prompts by hand every time a new model comes out, try D..." data-zh="if you're rewriting your prompts by hand every time a new model comes out, try D...">if you're rewriting your prompts by hand every time a new model comes out, try D...</span></div>
+        <div class="desc"><span class="lang-text" data-en="if you're rewriting your prompts by hand every time a new model comes out, try DSPy
+
+you give it examples and a way to score the results and it writes the prompts for you
+
+@hammer_mt who runs evals at" data-zh="if you're rewriting your prompts by hand every time a new model comes out, try DSPy
+
+you give it examples and a way to score the results and it writes the prompts for you
+
+@hammer_mt who runs evals at">if you're rewriting your prompts by hand every time a new model comes out, try DSPy
+
+you give it examples and a way to score the results and it writes the prompts for you
+
+@hammer_mt who runs evals at</span></div>
+        <div class="insight-bottom">
+          <div class="sources"><a class="chip chip-green" href="https://x.com/danshipper/status/2128932460205388143" target="_blank">Dan Shipper &rarr;</a></div>
+        </div>
+      </div><div class="insight-card" data-bookmarkable="1">
+        <div class="title"><span class="lang-text" data-en="What is the future of Basecamp in a world where anyone can vibe code a rough ver..." data-zh="What is the future of Basecamp in a world where anyone can vibe code a rough ver...">What is the future of Basecamp in a world where anyone can vibe code a rough ver...</span></div>
+        <div class="desc"><span class="lang-text" data-en="What is the future of Basecamp in a world where anyone can vibe code a rough version over a weekend?
+
+I put that question to Jason Fried (@jasonfried), cofounder and CEO of Basecamp. For 20+ years, Ba" data-zh="What is the future of Basecamp in a world where anyone can vibe code a rough version over a weekend?
+
+I put that question to Jason Fried (@jasonfried), cofounder and CEO of Basecamp. For 20+ years, Ba">What is the future of Basecamp in a world where anyone can vibe code a rough version over a weekend?
+
+I put that question to Jason Fried (@jasonfried), cofounder and CEO of Basecamp. For 20+ years, Ba</span></div>
+        <div class="insight-bottom">
+          <div class="sources"><a class="chip chip-green" href="https://x.com/danshipper/status/2128905274945872095" target="_blank">Dan Shipper &rarr;</a></div>
+        </div>
+      </div></div>
+        </div>
+        <div class="section-divider">信息源详情</div>
+        <div class="podcast-banner" id="podcast-banner">
+      <div class="podcast-left">
+        <div class="podcast-badge">&#127911; Latent Space</div>
+        <h3><span class="lang-text" data-en="Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp;amp; Hugh Wimberly" data-zh="Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp;amp; Hugh Wimberly">Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel &amp;amp; Hugh Wimberly</span></h3>
+        <div class="tagline" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <a href="https://www.youtube.com/watch?v=KpqDOP3YoTo" target="_blank">观看完整内容 &rarr;</a>
+          <button class="podcast-bm-btn" id="podcast-bm-btn" title="收藏播客">&#9734; 收藏</button>
+        </div>
+      </div>
+      <div class="podcast-right">
+        <ul><li><span class="li-icon">&#128161;</span><span class="lang-text" data-en="Ultimately, what we decided is we wanted to build the biggest possible business" data-zh="Ultimately, what we decided is we wanted to build the biggest possible business">Ultimately, what we decided is we wanted to build the biggest possible business</span></li><li><span class="li-icon">&#128161;</span><span class="lang-text" data-en="We think we're living in a moment now where you can actually build a trillion-dollar services business" data-zh="We think we're living in a moment now where you can actually build a trillion-dollar services business">We think we're living in a moment now where you can actually build a trillion-dollar services business</span></li><li><span class="li-icon">&#128161;</span><span class="lang-text" data-en="The legacy services business had a team of 30-something people in there, and when they left off, they delivered the source code in Microsoft Word" data-zh="The legacy services business had a team of 30-something people in there, and when they left off, they delivered the source code in Microsoft Word">The legacy services business had a team of 30-something people in there, and when they left off, they delivered the source code in Microsoft Word</span></li><li><span class="li-icon">&#128161;</span><span class="lang-text" data-en="And then we operated for, like, two and a half years in obscurity" data-zh="And then we operated for, like, two and a half years in obscurity">And then we operated for, like, two and a half years in obscurity</span></li><li><span class="li-icon">&#128161;</span><span class="lang-text" data-en="[laughs] Like, we were kicking ass the entire time, and nobody knew it except for the people that worked at the company or the clients" data-zh="[laughs] Like, we were kicking ass the entire time, and nobody knew it except for the people that worked at the company or the clients">[laughs] Like, we were kicking ass the entire time, and nobody knew it except for the people that worked at the company or the clients</span></li></ul>
+      </div>
+    </div>
+        <div class="cat-group">
+      <div class="cat-group-header">
+        <div class="cat-group-icon" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);">A</div>
+        <h3>Agent 架构与框架</h3>
+        <span class="cat-count">4 条动态</span>
+      </div>
+      <div class="detail-grid"><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">Zero</span><span class="kw kw-new">$80M</span><span class="kw kw-trend">annualized</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/garrytan" alt="Garry Tan">
+          <div class="author-meta">
+            <div class="name">Garry Tan</div>
+            <div class="id-row"><span class="id-tag id-role">President &amp; CEO @ycombinator —</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
+
+A new era of scale through agentmaxxing is now here https://t.co/r7JuPbuihd" data-zh="Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
+
+A new era of scale through agentmaxxing is now here https://t.co/r7JuPbuihd">Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents
+
+A new era of scale through agentmaxxing is now here https://t.co/r7JuPbuihd</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/garrytan/status/2128996104624832709" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 1,403<div class="heat-track"><div class="heat-fill" style="width:55%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">Genie</span><span class="kw kw-new">and</span><span class="kw kw-trend">While</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/GoogleLabs" alt="Google Labs">
+          <div class="author-meta">
+            <div class="name">Google Labs</div>
+            <div class="id-row"><span class="id-tag id-role">Google’s home for our latest A</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi (@Memewala) and Will (@BLVCKLIGHTai) to push Project Genie on real creative ideas and build a tool that works the way storytellers think.
+
+See behind-the-scenes here: https://t.co/ARf0adjQvI" data-zh="While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi (@Memewala) and Will (@BLVCKLIGHTai) to push Project Genie on real creative ideas and build a tool that works the way storytellers think.
+
+See behind-the-scenes here: https://t.co/ARf0adjQvI">While building Genie 4, we partnered with filmmakers &amp; artists like Anand Gandhi (@Memewala) and Will (@BLVCKLIGHTai) to push Project Genie on real creative ideas and build a tool that works the way storytellers think.
+
+See behind-the-scenes here: https://t.co/ARf0adjQvI</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/GoogleLabs/status/2128937977393095009" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 245<div class="heat-track"><div class="heat-fill" style="width:10%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">agents</span><span class="kw kw-new">prompts</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/petergyang" alt="Peter Yang">
+          <div class="author-meta">
+            <div class="name">Peter Yang</div>
+            <div class="id-row"><span class="id-tag id-role">Practical AI tutorials and int</span><span class="id-tag id-company">Get my best AI skills and guid</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="My &quot;work day&quot; now is getting my agents to start some ambitious tasks with some vague prompts and then playing a GTA 6 mission while checking in with the agents on my phone." data-zh="My &quot;work day&quot; now is getting my agents to start some ambitious tasks with some vague prompts and then playing a GTA 6 mission while checking in with the agents on my phone.">My &quot;work day&quot; now is getting my agents to start some ambitious tasks with some vague prompts and then playing a GTA 6 mission while checking in with the agents on my phone.</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/petergyang/status/2128920435064816074" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 106<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">Google</span><span class="kw kw-new">Project</span><span class="kw kw-trend">Genie</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/GoogleLabs" alt="Google Labs">
+          <div class="author-meta">
+            <div class="name">Google Labs</div>
+            <div class="id-row"><span class="id-tag id-role">Google’s home for our latest A</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="Project Genie is available for Google AI Ultra subscribers and Google AI Pro members can join the waitlist (we're letting more users off as we speak!)
+
+Try it today: https://t.co/2UNMXtCjWl" data-zh="Project Genie is available for Google AI Ultra subscribers and Google AI Pro members can join the waitlist (we're letting more users off as we speak!)
+
+Try it today: https://t.co/2UNMXtCjWl">Project Genie is available for Google AI Ultra subscribers and Google AI Pro members can join the waitlist (we're letting more users off as we speak!)
+
+Try it today: https://t.co/2UNMXtCjWl</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/GoogleLabs/status/2128938416318677249" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 37<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div></div>
+    </div><div class="cat-group">
+      <div class="cat-group-header">
+        <div class="cat-group-icon" style="background:linear-gradient(135deg,#f97316,#ef4444);">P</div>
+        <h3>产品案例与实战</h3>
+        <span class="cat-count">8 条动态</span>
+      </div>
+      <div class="detail-grid"><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">agents</span><span class="kw kw-new">vibe</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/danshipper" alt="Dan Shipper">
+          <div class="author-meta">
+            <div class="name">Dan Shipper</div>
+            <div class="id-row"><span class="id-tag id-role">ceo @every</span><span class="id-tag id-company">the only subscription you need</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="What is the future of Basecamp in a world where anyone can vibe code a rough version over a weekend?
+
+I put that question to Jason Fried (@jasonfried), cofounder and CEO of Basecamp. For 20+ years, Basecamp and his product methodology, Shape Up, have defined how great software gets built. Now agents are making code cheap, and projects that used to take his team six weeks can take six days. In the process, it’s upending both how his team builds products and the traditional SaaS playbook itself.
+
+In this episode of the @Every Podcast we discuss:
+
+• How one of the OG SaaS companies went all in on AI. A year ago, his team wasn’t using AI to write code. Now they’re rebuilding HEY from scratch as six native apps at the same time in about 10 weeks, which would have taken a year plus before. People on the support team are submitting PRs for the first time ever.
+
+• Why the SaaSpocalypse is “too broad a term.” Price point matters: if you’re paying $79 a month for Basecamp, there’s a lot less incentive to build your own. And group software is a very different challenge, because making something for yourself is “a thousand times easier” than making something that 60 people rely on to run their business.
+
+• Why it’s harder than ever to start a software company. Jason thinks his career couldn’t happen today. If you already have momentum, customers and a reputation, you’re in good shape, but “it’s a lot harder to merge onto the highway these days.”
+
+• What Shape Up looks like with agents. Appetites are a lot smaller, but the discipline needs to stay. Otherwise you end up with “suburban sprawl” in your product, when Jason wants products that feel like “tight city packages.”
+
+• Moving from “what if” to “let’s find out.” Exploring is so cheap now that if someone at 37signals has an idea, they don’t write a pitch. Jason tells them to “just go make it. And then we can look at it together.”
+
+• Designing for two species. Agents in Basecamp are so fast and prolific that they drown out the humans in the activity view. In Jason’s words: “It’s almost like we’re just two species working together now in the same space, and one just runs faster than the other.”
+
+This is a must-watch for anyone building software right now, and for anyone wondering whether SaaS is really over. Watch below!
+
+00:00 Why Jason Fried changed his mind about AI
+05:41 How AI changed the way 37signals builds
+13:54 Designing products for humans and agents
+25:45 Building with AI—and knowing what to change
+37:30 Is the SaaSpocalypse real?
+45:42 Why group software is harder to replace
+52:04 What comes next for AI and work" data-zh="What is the future of Basecamp in a world where anyone can vibe code a rough version over a weekend?
+
+I put that question to Jason Fried (@jasonfried), cofounder and CEO of Basecamp. For 20+ years, Basecamp and his product methodology, Shape Up, have defined how great software gets built. Now agents are making code cheap, and projects that used to take his team six weeks can take six days. In the process, it’s upending both how his team builds products and the traditional SaaS playbook itself.
+
+In this episode of the @Every Podcast we discuss:
+
+• How one of the OG SaaS companies went all in on AI. A year ago, his team wasn’t using AI to write code. Now they’re rebuilding HEY from scratch as six native apps at the same time in about 10 weeks, which would have taken a year plus before. People on the support team are submitting PRs for the first time ever.
+
+• Why the SaaSpocalypse is “too broad a term.” Price point matters: if you’re paying $79 a month for Basecamp, there’s a lot less incentive to build your own. And group software is a very different challenge, because making something for yourself is “a thousand times easier” than making something that 60 people rely on to run their business.
+
+• Why it’s harder than ever to start a software company. Jason thinks his career couldn’t happen today. If you already have momentum, customers and a reputation, you’re in good shape, but “it’s a lot harder to merge onto the highway these days.”
+
+• What Shape Up looks like with agents. Appetites are a lot smaller, but the discipline needs to stay. Otherwise you end up with “suburban sprawl” in your product, when Jason wants products that feel like “tight city packages.”
+
+• Moving from “what if” to “let’s find out.” Exploring is so cheap now that if someone at 37signals has an idea, they don’t write a pitch. Jason tells them to “just go make it. And then we can look at it together.”
+
+• Designing for two species. Agents in Basecamp are so fast and prolific that they drown out the humans in the activity view. In Jason’s words: “It’s almost like we’re just two species working together now in the same space, and one just runs faster than the other.”
+
+This is a must-watch for anyone building software right now, and for anyone wondering whether SaaS is really over. Watch below!
+
+00:00 Why Jason Fried changed his mind about AI
+05:41 How AI changed the way 37signals builds
+13:54 Designing products for humans and agents
+25:45 Building with AI—and knowing what to change
+37:30 Is the SaaSpocalypse real?
+45:42 Why group software is harder to replace
+52:04 What comes next for AI and work">What is the future of Basecamp in a world where anyone can vibe code a rough version over a weekend?
+
+I put that question to Jason Fried (@jasonfried), cofounder and CEO of Basecamp. For 20+ years, Basecamp and his product methodology, Shape Up, have defined how great software gets built. Now agents are making code cheap, and projects that used to take his team six weeks can take six days. In the process, it’s upending both how his team builds products and the traditional SaaS playbook itself.
+
+In this episode of the @Every Podcast we discuss:
+
+• How one of the OG SaaS companies went all in on AI. A year ago, his team wasn’t using AI to write code. Now they’re rebuilding HEY from scratch as six native apps at the same time in about 10 weeks, which would have taken a year plus before. People on the support team are submitting PRs for the first time ever.
+
+• Why the SaaSpocalypse is “too broad a term.” Price point matters: if you’re paying $79 a month for Basecamp, there’s a lot less incentive to build your own. And group software is a very different challenge, because making something for yourself is “a thousand times easier” than making something that 60 people rely on to run their business.
+
+• Why it’s harder than ever to start a software company. Jason thinks his career couldn’t happen today. If you already have momentum, customers and a reputation, you’re in good shape, but “it’s a lot harder to merge onto the highway these days.”
+
+• What Shape Up looks like with agents. Appetites are a lot smaller, but the discipline needs to stay. Otherwise you end up with “suburban sprawl” in your product, when Jason wants products that feel like “tight city packages.”
+
+• Moving from “what if” to “let’s find out.” Exploring is so cheap now that if someone at 37signals has an idea, they don’t write a pitch. Jason tells them to “just go make it. And then we can look at it together.”
+
+• Designing for two species. Agents in Basecamp are so fast and prolific that they drown out the humans in the activity view. In Jason’s words: “It’s almost like we’re just two species working together now in the same space, and one just runs faster than the other.”
+
+This is a must-watch for anyone building software right now, and for anyone wondering whether SaaS is really over. Watch below!
+
+00:00 Why Jason Fried changed his mind about AI
+05:41 How AI changed the way 37signals builds
+13:54 Designing products for humans and agents
+25:45 Building with AI—and knowing what to change
+37:30 Is the SaaSpocalypse real?
+45:42 Why group software is harder to replace
+52:04 What comes next for AI and work</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/danshipper/status/2128905274945872095" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 116<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">the</span><span class="kw kw-new">hosting</span><span class="kw kw-trend">pop-up</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/zarazhangrui" alt="Zara Zhang">
+          <div class="author-meta">
+            <div class="name">Zara Zhang</div>
+            <div class="id-row"><span class="id-tag id-role">Builder.  Harvard’17. Instagra</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="I'm hosting a pop-up cafe in SF next sat! This is for people who want their digital stuff to look good but aren't pro designers. Come give a makeover using a product I've been working on.
+
+No design skills required! We will provide the pastries, the coffee, and the vibes 🥐 Drop in any time from 10am to 1:30pm
+
+RSVP: https://t.co/Hmlf9yMDEI" data-zh="I'm hosting a pop-up cafe in SF next sat! This is for people who want their digital stuff to look good but aren't pro designers. Come give a makeover using a product I've been working on.
+
+No design skills required! We will provide the pastries, the coffee, and the vibes 🥐 Drop in any time from 10am to 1:30pm
+
+RSVP: https://t.co/Hmlf9yMDEI">I'm hosting a pop-up cafe in SF next sat! This is for people who want their digital stuff to look good but aren't pro designers. Come give a makeover using a product I've been working on.
+
+No design skills required! We will provide the pastries, the coffee, and the vibes 🥐 Drop in any time from 10am to 1:30pm
+
+RSVP: https://t.co/Hmlf9yMDEI</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/zarazhangrui/status/2128939130004570338" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 97<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">and</span><span class="kw kw-new">the</span><span class="kw kw-trend">FDE</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/swyx" alt="Swyx">
+          <div class="author-meta">
+            <div class="name">Swyx</div>
+            <div class="id-row"><span class="id-tag id-role">achieve ambition with intentio</span><span class="id-tag id-company">intensity</span><span class="id-tag id-product">integrity &amp; insanity.</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="Forward Deployed Engineering is the fastest growing tech job sector according to @lennysan — and we're excited to launch our new FDE @latentspacepod!
+
+This is the first podcast that @OdeDevs with Anthropic has EVER done — revealing the entire story from founding to raising $1.5B from Ant, Blackstone, Hellman &amp; Friedman, Goldman Sachs etc as a team of ~100 people for a SERVICES business — and why quality FDE is both so hard and so valuable. 
+
+stay a while and listen! and subscribe ofc" data-zh="Forward Deployed Engineering is the fastest growing tech job sector according to @lennysan — and we're excited to launch our new FDE @latentspacepod!
+
+This is the first podcast that @OdeDevs with Anthropic has EVER done — revealing the entire story from founding to raising $1.5B from Ant, Blackstone, Hellman &amp; Friedman, Goldman Sachs etc as a team of ~100 people for a SERVICES business — and why quality FDE is both so hard and so valuable. 
+
+stay a while and listen! and subscribe ofc">Forward Deployed Engineering is the fastest growing tech job sector according to @lennysan — and we're excited to launch our new FDE @latentspacepod!
+
+This is the first podcast that @OdeDevs with Anthropic has EVER done — revealing the entire story from founding to raising $1.5B from Ant, Blackstone, Hellman &amp; Friedman, Goldman Sachs etc as a team of ~100 people for a SERVICES business — and why quality FDE is both so hard and so valuable. 
+
+stay a while and listen! and subscribe ofc</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/swyx/status/2128964891298144590" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 59<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">the</span><span class="kw kw-new">and</span><span class="kw kw-trend">was</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/nikunj" alt="Nikunj Kothari">
+          <div class="author-meta">
+            <div class="name">Nikunj Kothari</div>
+            <div class="id-row"><span class="id-tag id-role">partner @fpvventures - investi</span><span class="id-tag id-company">@opendoor</span><span class="id-tag id-product">@atlassian &amp; others. love @shi</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="I have done four (lead) investments in the last two years and all of them have involved some serious miles..
+
+&gt; first was a 3 hour walk in golden gate park. and our quarterly hangouts are still hour long walks in golden gate park.
+
+&gt; second was a 2 hour car drive to tracy to experience the product at multiple locations. 
+
+&gt; third was an overnight flight to NY and showing up at the founders house to convince them. 
+
+&gt; fourth started out as a 90 minute argument on why this company doesn’t work followed by two hours of why it does. all on the embarcadero. 
+
+Even the one I did lose (😢) was a 3 hour walk in crane cove park and followed by a hangout at the rooftop of RH. 
+
+I say this not to brag but a self reflection that the best partnerships are forged over time. There is simply no substitute to deeply understanding the person, the business and the market. At least for me. You can accelerate diligence or market understanding maybe but not the feeling. 
+
+It’s also a good signal for me too that if I get the privilege of investing in that company I should ONLY do it if I want the privilege of spending time with them (and vice versa).
+
+And yes you often don’t have the luxury of doing this when there’s time pressure and deal heat. But I will often find a way to extend the same amount of time that day!" data-zh="I have done four (lead) investments in the last two years and all of them have involved some serious miles..
+
+&gt; first was a 3 hour walk in golden gate park. and our quarterly hangouts are still hour long walks in golden gate park.
+
+&gt; second was a 2 hour car drive to tracy to experience the product at multiple locations. 
+
+&gt; third was an overnight flight to NY and showing up at the founders house to convince them. 
+
+&gt; fourth started out as a 90 minute argument on why this company doesn’t work followed by two hours of why it does. all on the embarcadero. 
+
+Even the one I did lose (😢) was a 3 hour walk in crane cove park and followed by a hangout at the rooftop of RH. 
+
+I say this not to brag but a self reflection that the best partnerships are forged over time. There is simply no substitute to deeply understanding the person, the business and the market. At least for me. You can accelerate diligence or market understanding maybe but not the feeling. 
+
+It’s also a good signal for me too that if I get the privilege of investing in that company I should ONLY do it if I want the privilege of spending time with them (and vice versa).
+
+And yes you often don’t have the luxury of doing this when there’s time pressure and deal heat. But I will often find a way to extend the same amount of time that day!">I have done four (lead) investments in the last two years and all of them have involved some serious miles..
+
+&gt; first was a 3 hour walk in golden gate park. and our quarterly hangouts are still hour long walks in golden gate park.
+
+&gt; second was a 2 hour car drive to tracy to experience the product at multiple locations. 
+
+&gt; third was an overnight flight to NY and showing up at the founders house to convince them. 
+
+&gt; fourth started out as a 90 minute argument on why this company doesn’t work followed by two hours of why it does. all on the embarcadero. 
+
+Even the one I did lose (😢) was a 3 hour walk in crane cove park and followed by a hangout at the rooftop of RH. 
+
+I say this not to brag but a self reflection that the best partnerships are forged over time. There is simply no substitute to deeply understanding the person, the business and the market. At least for me. You can accelerate diligence or market understanding maybe but not the feeling. 
+
+It’s also a good signal for me too that if I get the privilege of investing in that company I should ONLY do it if I want the privilege of spending time with them (and vice versa).
+
+And yes you often don’t have the luxury of doing this when there’s time pressure and deal heat. But I will often find a way to extend the same amount of time that day!</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/nikunj/status/2129012237709004931" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 54<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">companies</span><span class="kw kw-new">and</span><span class="kw kw-trend">the</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/levie" alt="Aaron Levie">
+          <div class="author-meta">
+            <div class="name">Aaron Levie</div>
+            <div class="id-row"><span class="id-tag id-role">ceo @box - your business lives</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="This is increasingly true. Companies that are primarily focused on knowledge work - software, IT, consulting, design, trading, and so on - that get started today easily have a major leg up on any traditional enterprise in their space.
+
+The way you drive workflows when agents are executing in most of the work, how you manage information so agents and people can easily work together, and even how you think about outputs and goals changes dramatically when you design a company with agents as the central driver of productivity. 
+
+This today lets 10 person companies increasingly act like 100 person companies. And 1,000 person companies eventually will operate with the output of 10,000 person companies. And so on.
+
+As a result, this will change the competitive dynamics in many industries. Lots of industries will have new startups that start their companies from scratch this way, and deliver for more customers, higher quality, or at lower prices. But also you’ll see adjacent players enter new categories as a result of AI allowing companies to increase their ambitions and get into spaces next to them.
+
+Going to be a very dynamic period in the coming years, but companies if they choose can totally get ahead of this. This is the work ahead for most organizations." data-zh="This is increasingly true. Companies that are primarily focused on knowledge work - software, IT, consulting, design, trading, and so on - that get started today easily have a major leg up on any traditional enterprise in their space.
+
+The way you drive workflows when agents are executing in most of the work, how you manage information so agents and people can easily work together, and even how you think about outputs and goals changes dramatically when you design a company with agents as the central driver of productivity. 
+
+This today lets 10 person companies increasingly act like 100 person companies. And 1,000 person companies eventually will operate with the output of 10,000 person companies. And so on.
+
+As a result, this will change the competitive dynamics in many industries. Lots of industries will have new startups that start their companies from scratch this way, and deliver for more customers, higher quality, or at lower prices. But also you’ll see adjacent players enter new categories as a result of AI allowing companies to increase their ambitions and get into spaces next to them.
+
+Going to be a very dynamic period in the coming years, but companies if they choose can totally get ahead of this. This is the work ahead for most organizations.">This is increasingly true. Companies that are primarily focused on knowledge work - software, IT, consulting, design, trading, and so on - that get started today easily have a major leg up on any traditional enterprise in their space.
+
+The way you drive workflows when agents are executing in most of the work, how you manage information so agents and people can easily work together, and even how you think about outputs and goals changes dramatically when you design a company with agents as the central driver of productivity. 
+
+This today lets 10 person companies increasingly act like 100 person companies. And 1,000 person companies eventually will operate with the output of 10,000 person companies. And so on.
+
+As a result, this will change the competitive dynamics in many industries. Lots of industries will have new startups that start their companies from scratch this way, and deliver for more customers, higher quality, or at lower prices. But also you’ll see adjacent players enter new categories as a result of AI allowing companies to increase their ambitions and get into spaces next to them.
+
+Going to be a very dynamic period in the coming years, but companies if they choose can totally get ahead of this. This is the work ahead for most organizations.</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/levie/status/2129092696388354389" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 47<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">Update</span><span class="kw kw-new">found</span><span class="kw kw-trend">the</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/zarazhangrui" alt="Zara Zhang">
+          <div class="author-meta">
+            <div class="name">Zara Zhang</div>
+            <div class="id-row"><span class="id-tag id-role">Builder.  Harvard’17. Instagra</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="Update: I found the perfect cafe, it’s happening! 
+
+https://t.co/cXxRb8suIX" data-zh="Update: I found the perfect cafe, it’s happening! 
+
+https://t.co/cXxRb8suIX">Update: I found the perfect cafe, it’s happening! 
+
+https://t.co/cXxRb8suIX</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/zarazhangrui/status/2128948875327349053" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 1<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div></div>
+    </div><div class="cat-group">
+      <div class="cat-group-header">
+        <div class="cat-group-icon" style="background:linear-gradient(135deg,#10b981,#059669);">E</div>
+        <h3>平台与生态动态</h3>
+        <span class="cat-count">7 条动态</span>
+      </div>
+      <div class="detail-grid"><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">the</span><span class="kw kw-new">Really</span><span class="kw kw-trend">glad</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/trq212" alt="Thariq">
+          <div class="author-meta">
+            <div class="name">Thariq</div>
+            <div class="id-row"><span class="id-tag id-role">at your service @openai</span><span class="id-tag id-company">formerly Claude Code @anthropi</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="Really glad for all the transparency from AI companies to the public recently.
+
+Can’t overstate how much some of these were closely held secrets." data-zh="Really glad for all the transparency from AI companies to the public recently.
+
+Can’t overstate how much some of these were closely held secrets.">Really glad for all the transparency from AI companies to the public recently.
+
+Can’t overstate how much some of these were closely held secrets.</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/trq212/status/2128935186499063961" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 2,547<div class="heat-track"><div class="heat-fill" style="width:100%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">and</span><span class="kw kw-new">swyx</span><span class="kw kw-trend">talk</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/trq212" alt="Thariq">
+          <div class="author-meta">
+            <div class="name">Thariq</div>
+            <div class="id-row"><span class="id-tag id-role">at your service @openai</span><span class="id-tag id-company">formerly Claude Code @anthropi</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="swyx and I talk about why so many cracked pretraining and RL leads used to be guild leaders and games as proxies for achievement https://t.co/2QiFMC0JsC" data-zh="swyx and I talk about why so many cracked pretraining and RL leads used to be guild leaders and games as proxies for achievement https://t.co/2QiFMC0JsC">swyx and I talk about why so many cracked pretraining and RL leads used to be guild leaders and games as proxies for achievement https://t.co/2QiFMC0JsC</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/trq212/status/2128900569637208571" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 376<div class="heat-track"><div class="heat-fill" style="width:15%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">beautiful</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/rauchg" alt="Guillermo Rauch">
+          <div class="author-meta">
+            <div class="name">Guillermo Rauch</div>
+            <div class="id-row"><span class="id-tag id-role">@vercel CEO</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR" data-zh="https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR">https://t.co/0XcPpIskiC 2.0 is beautiful https://t.co/1E7u3garwR</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/rauchg/status/2129077574764732546" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 224<div class="heat-track"><div class="heat-fill" style="width:9%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">I’ve</span><span class="kw kw-new">found</span><span class="kw kw-trend">the</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/rauchg" alt="Guillermo Rauch">
+          <div class="author-meta">
+            <div class="name">Guillermo Rauch</div>
+            <div class="id-row"><span class="id-tag id-role">@vercel CEO</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="I’ve found the best sushi in San Francisco" data-zh="I’ve found the best sushi in San Francisco">I’ve found the best sushi in San Francisco</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/rauchg/status/2129048868176507177" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 203<div class="heat-track"><div class="heat-fill" style="width:8%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">prompts</span><span class="kw kw-new">model</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/danshipper" alt="Dan Shipper">
+          <div class="author-meta">
+            <div class="name">Dan Shipper</div>
+            <div class="id-row"><span class="id-tag id-role">ceo @every</span><span class="id-tag id-company">the only subscription you need</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="if you're rewriting your prompts by hand every time a new model comes out, try DSPy
+
+you give it examples and a way to score the results and it writes the prompts for you
+
+@hammer_mt who runs evals at @every wrote the ultimate guide:
+https://t.co/JBIM53mxyN" data-zh="if you're rewriting your prompts by hand every time a new model comes out, try DSPy
+
+you give it examples and a way to score the results and it writes the prompts for you
+
+@hammer_mt who runs evals at @every wrote the ultimate guide:
+https://t.co/JBIM53mxyN">if you're rewriting your prompts by hand every time a new model comes out, try DSPy
+
+you give it examples and a way to score the results and it writes the prompts for you
+
+@hammer_mt who runs evals at @every wrote the ultimate guide:
+https://t.co/JBIM53mxyN</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/danshipper/status/2128932460205388143" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 153<div class="heat-track"><div class="heat-fill" style="width:6%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">tokens</span><span class="kw kw-new">inference</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/rauchg" alt="Guillermo Rauch">
+          <div class="author-meta">
+            <div class="name">Guillermo Rauch</div>
+            <div class="id-row"><span class="id-tag id-role">@vercel CEO</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="Free tokens on ▲ AI Gateway
+Not ZDR, but it's 🇺🇸 US inference and by a major lab https://t.co/nMMl4zSFDM" data-zh="Free tokens on ▲ AI Gateway
+Not ZDR, but it's 🇺🇸 US inference and by a major lab https://t.co/nMMl4zSFDM">Free tokens on ▲ AI Gateway
+Not ZDR, but it's 🇺🇸 US inference and by a major lab https://t.co/nMMl4zSFDM</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/rauchg/status/2129060506384380266" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 79<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div></div>
+    </div><div class="cat-group">
+      <div class="cat-group-header">
+        <div class="cat-group-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">S</div>
+        <h3>行业信号与洞察</h3>
+        <span class="cat-count">4 条动态</span>
+      </div>
+      <div class="detail-grid"><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">cloud</span><span class="kw kw-new">work</span><span class="kw kw-trend">but</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/petergyang" alt="Peter Yang">
+          <div class="author-meta">
+            <div class="name">Peter Yang</div>
+            <div class="id-row"><span class="id-tag id-role">Practical AI tutorials and int</span><span class="id-tag id-company">Get my best AI skills and guid</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday knowledge work.
+
+1. They can't use my main browser or computer, so they struggle to work with any site I need to stay signed in to. Yes, I can sign in on a VM, but it logs me out too often.
+
+2. For video editing and content work, I don't want to upload multiple GB to the cloud just to make edits.
+
+I get how cloud threads are great for coding though. 
+
+Am I missing something?" data-zh="Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday knowledge work.
+
+1. They can't use my main browser or computer, so they struggle to work with any site I need to stay signed in to. Yes, I can sign in on a VM, but it logs me out too often.
+
+2. For video editing and content work, I don't want to upload multiple GB to the cloud just to make edits.
+
+I get how cloud threads are great for coding though. 
+
+Am I missing something?">Maybe I'm a dinosaur, but I don't get the hype around cloud threads for everyday knowledge work.
+
+1. They can't use my main browser or computer, so they struggle to work with any site I need to stay signed in to. Yes, I can sign in on a VM, but it logs me out too often.
+
+2. For video editing and content work, I don't want to upload multiple GB to the cloud just to make edits.
+
+I get how cloud threads are great for coding though. 
+
+Am I missing something?</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/petergyang/status/2128900038587998660" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 206<div class="heat-track"><div class="heat-fill" style="width:8%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">Introducing</span><span class="kw kw-new">Temporary</span><span class="kw kw-trend">Ventures</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/mattturck" alt="Matt Turck">
+          <div class="author-meta">
+            <div class="name">Matt Turck</div>
+            <div class="id-row"><span class="id-tag id-role">VC at @FirstMarkCap.  Host: MA</span><span class="id-tag id-company">Author: MAD Landscape.</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="Introducing Temporary Ventures https://t.co/cZThhW5jRK" data-zh="Introducing Temporary Ventures https://t.co/cZThhW5jRK">Introducing Temporary Ventures https://t.co/cZThhW5jRK</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/mattturck/status/2128970909243330820" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 114<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">@lennysan</span><span class="kw kw-new">@latentspacepod</span><span class="kw kw-trend">@OdeDevs</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/swyx" alt="Swyx">
+          <div class="author-meta">
+            <div class="name">Swyx</div>
+            <div class="id-row"><span class="id-tag id-role">achieve ambition with intentio</span><span class="id-tag id-company">intensity</span><span class="id-tag id-product">integrity &amp; insanity.</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="@lennysan @latentspacepod @OdeDevs https://t.co/LTUrPevlya" data-zh="@lennysan @latentspacepod @OdeDevs https://t.co/LTUrPevlya">@lennysan @latentspacepod @OdeDevs https://t.co/LTUrPevlya</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/swyx/status/2128964998018019495" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 5<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div><div class="detail-card">
+        <div class="kw-row"><span class="kw kw-hot">People</span><span class="kw kw-new">are</span><span class="kw kw-trend">still</span></div>
+        <div class="author-row">
+          <img class="real-avatar" src="https://unavatar.io/x/nikunj" alt="Nikunj Kothari">
+          <div class="author-meta">
+            <div class="name">Nikunj Kothari</div>
+            <div class="id-row"><span class="id-tag id-role">partner @fpvventures - investi</span><span class="id-tag id-company">@opendoor</span><span class="id-tag id-product">@atlassian &amp; others. love @shi</span></div>
+          </div>
+        </div>
+        <div class="content"><span class="lang-text" data-en="People are still sleeping on this. 
+People are still sleeping on this.
+People are still sleeping on this.
+
+Exhibit A https://t.co/EVk8sshlS3" data-zh="People are still sleeping on this. 
+People are still sleeping on this.
+People are still sleeping on this.
+
+Exhibit A https://t.co/EVk8sshlS3">People are still sleeping on this. 
+People are still sleeping on this.
+People are still sleeping on this.
+
+Exhibit A https://t.co/EVk8sshlS3</span></div>
+        <div class="engagement">
+          <a class="link-btn" href="https://x.com/nikunj/status/2128917967144648760" target="_blank">查看原文 &rarr;</a>
+          <div class="heat-bar">&#10084; 1<div class="heat-track"><div class="heat-fill" style="width:5%"></div></div></div>
+        </div>
+      </div></div>
+    </div>
+        <div class="footer">
+          Powered by <a href="https://github.com/zarazhangrui/follow-builders" target="_blank">Follow Builders</a> | 关注构建者，而非网红
+        </div>
+      </div>
+    </div>
+    <div id="history-view" style="display:none"></div>
+    <div id="favorites-view" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+const TODAY_KEY = document.querySelector('title').textContent.match(/[\d.]+/)?.[0] || new Date().toISOString().slice(0,10).replace(/-/g,'.');
+let currentView = 'today';
+
+function toggleMobileMenu() {
+  document.getElementById('left-sidebar').classList.toggle('mobile-open');
+  document.getElementById('mobile-overlay').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('left-sidebar').classList.remove('mobile-open');
+  document.getElementById('mobile-overlay').classList.remove('open');
+}
+
+function showToday() {
+  currentView = 'today';
+  document.getElementById('today-view').style.display = '';
+  document.getElementById('history-view').style.display = 'none';
+  document.getElementById('favorites-view').style.display = 'none';
+  highlightDateItem(TODAY_KEY);
+  document.getElementById('fav-nav-btn').classList.remove('active');
+  closeMobileMenu();
+}
+
+function showHistoryDay(dateKey) {
+  if (dateKey === TODAY_KEY) { showToday(); return; }
+  currentView = 'history';
+  const history = JSON.parse(localStorage.getItem('digest-history') || '{}');
+  const day = history[dateKey]; if (!day) return;
+  document.getElementById('today-view').style.display = 'none';
+  document.getElementById('favorites-view').style.display = 'none';
+  const view = document.getElementById('history-view');
+  view.style.display = '';
+  highlightDateItem(dateKey);
+  document.getElementById('fav-nav-btn').classList.remove('active');
+
+  const catLabels = { product: '产品应用', tech: '技术', user: '用户与市场' };
+  const catCls = { product: '#f97316', tech: '#6366f1', user: '#059669' };
+
+  let html = '<div class="history-main-view">';
+  html += '<div class="history-header"><h2>&#128218; 历史回顾</h2><span class="history-date-badge">' + dateKey + '</span></div>';
+
+  if (day.insights && day.insights.length) {
+    html += '<div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px;">&#128161; 核心启示</div>';
+    html += '<div class="history-insights-grid">';
+    day.insights.forEach(function(ins) {
+      var cat = catLabels[ins.category] || '启示';
+      var color = catCls[ins.category] || '#6366f1';
+      html += '<div class="history-insight-card">' +
+        '<div class="hi-cat" style="color:' + color + ';">' + cat + '</div>' +
+        '<div class="hi-title">' + (ins.title || '') + '</div>' +
+        '<div class="hi-desc">' + (ins.content || '') + '</div>' +
+        (ins.link ? '<a href="' + ins.link + '" target="_blank" style="font-size:11px;margin-top:6px;display:inline-block;">' + (ins.authorName || '') + ' &rarr;</a>' : '') +
+      '</div>';
+    });
+    html += '</div>';
+  }
+
+  if (day.podcast) {
+    html += '<div style="font-size:13px;font-weight:700;color:var(--text2);margin:24px 0 12px;">&#127911; 播客精选</div>';
+    html += buildPodcastCardHTML(day.podcast, false);
+  }
+
+  if (day.cards && day.cards.length) {
+    html += '<div style="font-size:13px;font-weight:700;color:var(--text2);margin:24px 0 12px;">&#128196; 信息源详情</div>';
+    html += '<div class="history-detail-grid">';
+    day.cards.forEach(function(c) { html += buildCardHTML(c); });
+    html += '</div>';
+  }
+
+  html += '</div>';
+  view.innerHTML = html;
+  closeMobileMenu();
+  window.scrollTo(0, 0);
+}
+
+function showFavorites() {
+  currentView = 'favorites';
+  document.getElementById('today-view').style.display = 'none';
+  document.getElementById('history-view').style.display = 'none';
+  document.getElementById('favorites-view').style.display = '';
+  document.querySelectorAll('.date-item').forEach(function(d) { d.classList.remove('active'); });
+  document.getElementById('fav-nav-btn').classList.add('active');
+  renderFavorites();
+  closeMobileMenu();
+  window.scrollTo(0, 0);
+}
+
+function highlightDateItem(dateKey) {
+  document.querySelectorAll('.date-item').forEach(function(d) {
+    d.classList.toggle('active', d.dataset.date === dateKey);
+  });
+}
+
+function extractPodcastData() {
+  var banner = document.getElementById('podcast-banner');
+  if (!banner) return null;
+  var title = banner.querySelector('h3')?.textContent || '';
+  var showName = banner.querySelector('.podcast-badge')?.textContent?.trim() || 'Podcast';
+  var url = banner.querySelector('.tagline a')?.href || '';
+  var points = [];
+  banner.querySelectorAll('li').forEach(function(li) { points.push(li.textContent.replace('💡','').trim()); });
+  return { type: 'podcast', title: title, showName: showName, url: url, points: points, id: 'podcast-' + btoa(encodeURIComponent(title.slice(0, 50))) };
+}
+
+function extractInsightData(card) {
+  var title = card.querySelector('.title')?.textContent || '';
+  var desc = card.querySelector('.desc')?.textContent || '';
+  var chipEl = card.querySelector('.chip');
+  var link = chipEl?.href || '';
+  var authorName = chipEl?.textContent?.replace(/\s*→\s*$/, '').trim() || '';
+  var col = card.closest('.insight-col');
+  var colHeader = col?.querySelector('.insight-col-header');
+  var category = 'insight';
+  if (colHeader?.classList.contains('col-product')) category = 'product';
+  else if (colHeader?.classList.contains('col-tech')) category = 'tech';
+  else if (colHeader?.classList.contains('col-user')) category = 'user';
+  return { type: 'insight', category: category, title: title, content: desc, link: link, authorName: authorName, avatar: '', kws: [], idTags: [], heat: '', id: btoa(encodeURIComponent(title.slice(0, 50) + authorName)) };
+}
+
+function extractCardData(card) {
+  var kws = [];
+  card.querySelectorAll('.kw').forEach(function(k) { kws.push({ text: k.textContent, cls: k.className }); });
+  var avatar = card.querySelector('.real-avatar');
+  var name = card.querySelector('.name');
+  var idTags = [];
+  card.querySelectorAll('.id-tag').forEach(function(t) { idTags.push({ text: t.textContent, cls: t.className }); });
+  var content = card.querySelector('.content')?.textContent || '';
+  var link = card.querySelector('.link-btn')?.href || '';
+  var heat = card.querySelector('.heat-bar')?.innerHTML || '';
+  return { type: 'detail', kws: kws, content: content, link: link, heat: heat, avatar: avatar?.src || '', authorName: name?.textContent || '', idTags: idTags, id: btoa(encodeURIComponent(content.slice(0, 50) + (name?.textContent || ''))) };
+}
+
+(function saveToday() {
+  var history = JSON.parse(localStorage.getItem('digest-history') || '{}');
+  if (!history[TODAY_KEY]) {
+    var insights = [];
+    document.querySelectorAll('.insight-card[data-bookmarkable]').forEach(function(card) { insights.push(extractInsightData(card)); });
+    var cards = [];
+    document.querySelectorAll('.detail-card').forEach(function(card) { cards.push(extractCardData(card)); });
+    var statPills = [];
+    document.querySelectorAll('.stat-pill').forEach(function(s) { statPills.push(s.textContent); });
+    var podcast = extractPodcastData();
+    history[TODAY_KEY] = { stats: statPills, insights: insights, cards: cards, podcast: podcast, savedAt: Date.now() };
+    localStorage.setItem('digest-history', JSON.stringify(history));
+  }
+  updateBadges();
+  populateDateList();
+})();
+
+(function addInsightBookmarks() {
+  var favs = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+  document.querySelectorAll('.insight-card[data-bookmarkable]').forEach(function(card) {
+    var bottom = card.querySelector('.insight-bottom');
+    if (!bottom) return;
+    var data = extractInsightData(card);
+    var btn = document.createElement('button');
+    btn.className = 'insight-bm-btn'; btn.title = '收藏';
+    if (favs[data.id]) { btn.classList.add('bookmarked'); btn.innerHTML = '&#9733;'; }
+    else { btn.innerHTML = '&#9734;'; }
+    btn.onclick = function(e) { e.stopPropagation(); toggleBookmark(data, btn); };
+    bottom.appendChild(btn);
+  });
+})();
+
+(function addBookmarkBtns() {
+  var favs = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+  document.querySelectorAll('.detail-card').forEach(function(card) {
+    var eng = card.querySelector('.engagement');
+    if (!eng) return;
+    var data = extractCardData(card);
+    var btn = document.createElement('button');
+    btn.className = 'bm-btn'; btn.title = '收藏';
+    if (favs[data.id]) { btn.classList.add('bookmarked'); btn.innerHTML = '&#9733;'; }
+    else { btn.innerHTML = '&#9734;'; }
+    btn.onclick = function() { toggleBookmark(data, btn); };
+    eng.appendChild(btn);
+  });
+})();
+
+(function addPodcastBookmark() {
+  var favs = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+  var btn = document.getElementById('podcast-bm-btn');
+  if (!btn) return;
+  var data = extractPodcastData();
+  if (!data) return;
+  if (favs[data.id]) { btn.classList.add('bookmarked'); btn.innerHTML = '&#9733;'; }
+  btn.onclick = function() {
+    var f = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+    if (f[data.id]) { delete f[data.id]; btn.classList.remove('bookmarked'); btn.innerHTML = '&#9734;'; }
+    else { f[data.id] = Object.assign({}, data, { status: 'unread', date: TODAY_KEY, addedAt: Date.now() }); btn.classList.add('bookmarked'); btn.innerHTML = '&#9733;'; }
+    localStorage.setItem('digest-favorites', JSON.stringify(f));
+    updateBadges();
+  };
+})();
+
+function toggleBookmark(data, btn) {
+  var favs = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+  if (favs[data.id]) { delete favs[data.id]; btn.classList.remove('bookmarked'); btn.innerHTML = '&#9734;'; }
+  else { favs[data.id] = { type: data.type, category: data.category, title: data.title, content: data.content, link: data.link, authorName: data.authorName, avatar: data.avatar, kws: data.kws, idTags: data.idTags, heat: data.heat, status: 'unread', date: TODAY_KEY, addedAt: Date.now() }; btn.classList.add('bookmarked'); btn.innerHTML = '&#9733;'; }
+  localStorage.setItem('digest-favorites', JSON.stringify(favs));
+  updateBadges();
+}
+
+function populateDateList() {
+  var history = JSON.parse(localStorage.getItem('digest-history') || '{}');
+  var container = document.getElementById('date-list');
+  var dates = Object.keys(history).sort().reverse();
+  if (!dates.length) { container.innerHTML = '<div style="padding:8px 20px;font-size:12px;color:#64748b;">暂无记录</div>'; return; }
+  container.innerHTML = dates.map(function(d) {
+    var isCurrent = d === TODAY_KEY;
+    var parts = d.split('.');
+    var label = parts[1] + '月' + parseInt(parts[2]) + '日';
+    return '<button class="date-item ' + (isCurrent ? 'active' : '') + '" data-date="' + d + '" onclick="showHistoryDay(\'' + d + '\')">' +
+      '<span class="date-label">' + label + '</span>' +
+      '<span class="date-tag ' + (isCurrent ? 'date-tag-today' : 'date-tag-past') + '">' + (isCurrent ? '今日' : '历史') + '</span>' +
+    '</button>';
+  }).join('');
+}
+
+function buildPodcastCardHTML(p, showFavControls) {
+  var id = p.id || ('podcast-' + btoa(encodeURIComponent((p.title || '').slice(0, 50))));
+  var favs = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+  var isFaved = !!favs[id];
+  var html = '<div class="fav-card" style="background:linear-gradient(135deg,rgba(99,102,241,0.06),rgba(139,92,246,0.06));margin-bottom:16px;">';
+  if (showFavControls) {
+    html += '<div class="fav-top-row">' +
+      '<div class="fav-date-label">播客 | ' + (p.date || '') + '</div>' +
+      '<select class="fav-status-select" onchange="changeFavStatus(\'' + id + '\',this.value)">' +
+        '<option value="unread"' + (favs[id]?.status === 'unread' ? ' selected' : '') + '>待阅读</option>' +
+        '<option value="deep"' + (favs[id]?.status === 'deep' ? ' selected' : '') + '>深刻阅读</option>' +
+        '<option value="think"' + (favs[id]?.status === 'think' ? ' selected' : '') + '>待思考</option>' +
+      '</select>' +
+      '<button class="fav-remove-btn" onclick="removeFav(\'' + id + '\')" title="取消收藏">&times;</button>' +
+    '</div>';
+  }
+  html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">' +
+    '<span style="font-size:11px;font-weight:700;background:rgba(99,102,241,0.15);color:#6366f1;padding:2px 8px;border-radius:8px;">&#127911; ' + (p.showName || 'Podcast') + '</span>' +
+  '</div>';
+  html += '<div style="font-size:14px;font-weight:700;margin-bottom:8px;color:var(--text);">' + (p.title || '') + '</div>';
+  if (p.points && p.points.length) {
+    html += '<ul style="padding-left:16px;font-size:12px;color:var(--text2);line-height:1.9;margin-bottom:8px;">' +
+      p.points.slice(0, 5).map(function(pt) { return '<li>' + pt + '</li>'; }).join('') +
+    '</ul>';
+  }
+  html += (p.url ? '<a class="link-btn" href="' + p.url + '" target="_blank" style="font-size:11px;display:inline-flex;">观看完整内容 &rarr;</a>' : '');
+  html += '</div>';
+  return html;
+}
+
+function buildCardHTML(c) {
+  var kwsHTML = (c.kws || []).map(function(k) { return '<span class="' + k.cls + '">' + k.text + '</span>'; }).join('');
+  return '<div class="fav-card">' +
+    (kwsHTML ? '<div class="kw-row" style="margin-bottom:6px;">' + kwsHTML + '</div>' : '') +
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' +
+      (c.avatar ? '<img src="' + c.avatar + '" alt="" style="width:24px;height:24px;border-radius:50%;">' : '') +
+      '<span style="font-size:12px;font-weight:600;">' + (c.authorName || '') + '</span>' +
+    '</div>' +
+    '<div style="font-size:12px;color:var(--text2);line-height:1.6;">' + (c.content || '').slice(0, 200) + ((c.content || '').length > 200 ? '...' : '') + '</div>' +
+    (c.link ? '<a class="link-btn" href="' + c.link + '" target="_blank" style="font-size:11px;margin-top:6px;display:inline-flex;">原文 &rarr;</a>' : '') +
+  '</div>';
+}
+
+var currentFilter = 'all';
+function filterFav(status, btn) {
+  currentFilter = status;
+  document.querySelectorAll('.fav-filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderFavorites();
+}
+
+function renderFavorites() {
+  var favs = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+  var view = document.getElementById('favorites-view');
+  var items = Object.entries(favs).sort(function(a, b) { return b[1].addedAt - a[1].addedAt; });
+  if (currentFilter !== 'all') items = items.filter(function(e) { return e[1].status === currentFilter; });
+  var catLabels = { product: '产品启示', tech: '技术启示', user: '用户启示' };
+
+  var html = '<div class="fav-main-view">';
+  html += '<div class="fav-header"><h2>&#11088; 我的收藏</h2></div>';
+  html += '<div class="fav-filters">' +
+    '<button class="fav-filter-btn ' + (currentFilter === 'all' ? 'active' : '') + '" onclick="filterFav(\'all\',this)">全部 (' + Object.keys(favs).length + ')</button>' +
+    '<button class="fav-filter-btn ' + (currentFilter === 'unread' ? 'active' : '') + '" onclick="filterFav(\'unread\',this)">待阅读</button>' +
+    '<button class="fav-filter-btn ' + (currentFilter === 'deep' ? 'active' : '') + '" onclick="filterFav(\'deep\',this)">深刻阅读</button>' +
+    '<button class="fav-filter-btn ' + (currentFilter === 'think' ? 'active' : '') + '" onclick="filterFav(\'think\',this)">待思考</button>' +
+  '</div>';
+
+  if (!items.length) {
+    html += '<div class="fav-empty-msg">' + (currentFilter === 'all' ? '还没有收藏内容。点击卡片上的 &#9734; 按钮收藏。' : '该分类下暂无内容。') + '</div>';
+  } else {
+    html += '<div class="fav-grid">';
+    items.forEach(function(entry) {
+      var id = entry[0], f = entry[1];
+      if (f.type === 'podcast') {
+        html += buildPodcastCardHTML(f, true);
+      } else {
+        var isInsight = f.type === 'insight';
+        var catLabel = isInsight && f.category ? (catLabels[f.category] || '启示') : '';
+        html += '<div class="fav-card">' +
+          '<div class="fav-top-row">' +
+            '<div class="fav-date-label">' + (catLabel ? catLabel + ' | ' : '') + (f.date || '') + '</div>' +
+            '<select class="fav-status-select" onchange="changeFavStatus(\'' + id + '\',this.value)">' +
+              '<option value="unread"' + (f.status === 'unread' ? ' selected' : '') + '>待阅读</option>' +
+              '<option value="deep"' + (f.status === 'deep' ? ' selected' : '') + '>深刻阅读</option>' +
+              '<option value="think"' + (f.status === 'think' ? ' selected' : '') + '>待思考</option>' +
+            '</select>' +
+            '<button class="fav-remove-btn" onclick="removeFav(\'' + id + '\')" title="取消收藏">&times;</button>' +
+          '</div>' +
+          (isInsight ? '<div style="font-weight:700;font-size:13px;margin-bottom:4px;">' + (f.title || '') + '</div>' : '') +
+          '<div style="font-size:12px;color:var(--text2);line-height:1.6;">' + (f.content || '').slice(0, 200) + '</div>' +
+          (f.link ? '<a class="link-btn" href="' + f.link + '" target="_blank" style="font-size:11px;margin-top:6px;display:inline-flex;">原文 &rarr;</a>' : '') +
+        '</div>';
+      }
+    });
+    html += '</div>';
+  }
+  html += '</div>';
+  view.innerHTML = html;
+  updateBadges();
+}
+
+function changeFavStatus(id, status) {
+  var favs = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+  if (favs[id]) { favs[id].status = status; localStorage.setItem('digest-favorites', JSON.stringify(favs)); renderFavorites(); }
+}
+
+function removeFav(id) {
+  var favs = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+  delete favs[id]; localStorage.setItem('digest-favorites', JSON.stringify(favs));
+  document.querySelectorAll('.bm-btn, .insight-bm-btn').forEach(function(btn) {
+    var card = btn.closest('.detail-card') || btn.closest('.insight-card');
+    if (!card) return;
+    var data = card.classList.contains('insight-card') ? extractInsightData(card) : extractCardData(card);
+    if (data.id === id) { btn.classList.remove('bookmarked'); btn.innerHTML = '&#9734;'; }
+  });
+  renderFavorites();
+}
+
+function updateBadges() {
+  var favs = JSON.parse(localStorage.getItem('digest-favorites') || '{}');
+  document.getElementById('badge-fav').textContent = Object.keys(favs).length;
+}
+
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && currentView !== 'today') showToday(); });
+
+// ===== Language Toggle =====
+var currentLang = localStorage.getItem('digest-lang') || 'zh';
+function applyLang() {
+  document.querySelectorAll('.lang-text').forEach(function(el) {
+    el.textContent = el.dataset[currentLang] || el.dataset.en || '';
+  });
+  var btn = document.getElementById('lang-toggle');
+  if (btn) btn.textContent = currentLang === 'zh' ? '中文' : 'EN';
+}
+function toggleLang() {
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem('digest-lang', currentLang);
+  applyLang();
+}
+applyLang();
+</script>
+</body>
+</html>
